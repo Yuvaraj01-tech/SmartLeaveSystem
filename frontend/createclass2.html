@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Your Class - Smart Leave Portal</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f4f7fb;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.10);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+
+            font-weight: bold;
+            color: #333;
+        }
+
+        input,
+        select {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .row {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+        .create-btn {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 10px;
+
+            transition: 0.2s;
+        }
+
+        .create-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .back-link {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #888;
+
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                padding: 25px;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">
+            🎓
+        </div>
+
+        <h1>Create Your Class</h1>
+
+        <p class="subtitle">
+            Set up your class to start managing student leave requests
+        </p>
+
+
+        <form id="createClassForm">
+
+
+            <!-- CLASS NAME -->
+
+            <div class="form-group">
+
+                <label for="className">
+                    Class Name
+                </label>
+
+                <input
+                    type="text"
+                    id="className"
+                    name="className"
+                    placeholder="Example: AI & DS II - A"
+                    required>
+
+            </div>
+
+
+            <!-- ACADEMIC YEAR -->
+
+            <div class="form-group">
+
+                <label for="academicYear">
+                    Academic Year
+                </label>
+
+                <input
+                    type="text"
+                    id="academicYear"
+                    name="academicYear"
+                    placeholder="Example: 2026-2027"
+                    required>
+
+            </div>
+
+
+            <!-- DEPARTMENT -->
+
+            <div class="form-group">
+
+                <label for="department">
+                    Department
+                </label>
+
+                <select
+                    id="department"
+                    name="department"
+                    required>
+
+                    <option value="">
+                        Select Department
+                    </option>
+
+                    <option value="Artificial Intelligence & Data Science">
+                        Artificial Intelligence & Data Science
+                    </option>
+
+                    <option value="Computer Science Engineering">
+                        Computer Science Engineering
+                    </option>
+
+                    <option value="Information Technology">
+                        Information Technology
+                    </option>
+
+                    <option value="Electronics & Communication Engineering">
+                        Electronics & Communication Engineering
+                    </option>
+
+                    <option value="Electrical & Electronics Engineering">
+                        Electrical & Electronics Engineering
+                    </option>
+
+                    <option value="Mechanical Engineering">
+                        Mechanical Engineering
+                    </option>
+
+                    <option value="Civil Engineering">
+                        Civil Engineering
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- YEAR + SECTION -->
+
+            <div class="row">
+
+
+                <div class="form-group">
+
+                    <label for="year">
+                        Year
+                    </label>
+
+                    <select
+                        id="year"
+                        name="year"
+                        required>
+
+                        <option value="">
+                            Select Year
+                        </option>
+
+                        <option value="1st Year">
+                            1st Year
+                        </option>
+
+                        <option value="2nd Year">
+                            2nd Year
+                        </option>
+
+                        <option value="3rd Year">
+                            3rd Year
+                        </option>
+
+                        <option value="4th Year">
+                            4th Year
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="section">
+                        Section
+                    </label>
+
+                    <input
+                        type="text"
+                        id="section"
+                        name="section"
+                        placeholder="Example: A"
+                        maxlength="5"
+                        required>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- CREATE CLASS -->
+
+            <button
+                type="submit"
+                class="create-btn">
+
+                Create Class
+
+            </button>
+
+
+        </form>
+
+
+        <a
+            href="createclass.html"
+            class="back-link">
+
+            ← Back to Advisor Registration
+
+        </a>
+
+
+        <div class="footer">
+
+            Smart Leave Portal
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+    document
+        .getElementById("createClassForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+
+            const className =
+                document.getElementById("className").value;
+
+            const academicYear =
+                document.getElementById("academicYear").value;
+
+            const department =
+                document.getElementById("department").value;
+
+            const year =
+                document.getElementById("year").value;
+
+            const section =
+                document.getElementById("section").value;
+
+
+            // Get the advisor information saved during registration
+            const advisorDbId =
+                localStorage.getItem("advisorDbId");
+
+            const advisorId =
+                localStorage.getItem("advisorId");
+
+
+            // Check whether advisor information exists
+            if (!advisorDbId) {
+
+                alert(
+                    "Advisor information not found. Please register/login again."
+                );
+
+                return;
+
+            }
+
+
+            console.log("Advisor DB ID:", advisorDbId);
+            console.log("Advisor ID:", advisorId);
+            console.log("Class Name:", className);
+            console.log("Academic Year:", academicYear);
+            console.log("Department:", department);
+            console.log("Year:", year);
+            console.log("Section:", section);
+
+
+            try {
+
+                const response = await fetch(
+                    "http://127.0.0.1:5000/create-class",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            class_name: className,
+
+                            academic_year: academicYear,
+
+                            department: department,
+
+                            year: year,
+
+                            section: section,
+
+                            advisor_id: advisorDbId
+
+                        })
+
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (response.ok && data.success) {
+
+                    // Keep these for the next page
+                    localStorage.setItem(
+                        "className",
+                        className
+                    );
+
+                    localStorage.setItem(
+                        "academicYear",
+                        academicYear
+                    );
+
+                    localStorage.setItem(
+                        "department",
+                        department
+                    );
+
+                    localStorage.setItem(
+                        "year",
+                        year
+                    );
+
+                    localStorage.setItem(
+                        "section",
+                        section
+                    );
+
+                    // Save the newly created class ID
+                    localStorage.setItem(
+                        "classId",
+                        data.class_id
+                    );
+
+
+                    alert(
+                        "Class created successfully!"
+                    );
+
+
+                    // Go to student upload page
+                    window.location.href =
+                        "studentupload.html";
+
+                } else {
+
+                    alert(
+                        "Error: " +
+                        (data.message || "Class creation failed")
+                    );
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Unable to connect to Flask server."
+                );
+
+            }
+
+        });
+
+</script>
+
+</body>
+
+</html>

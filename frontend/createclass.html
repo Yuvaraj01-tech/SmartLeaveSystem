@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Advisor Registration | Smart Leave Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <main class="page">
+
+        <div class="register-card">
+
+            <!-- HEADER -->
+
+            <div class="logo-circle">
+                🎓
+            </div>
+
+            <h1>
+                Advisor Registration
+            </h1>
+
+            <p class="main-subtitle">
+                Create your advisor account
+            </p>
+
+
+            <!-- REGISTRATION FORM -->
+
+            <form
+                id="advisorForm"
+                onsubmit="return registerAdvisor(event)">
+
+
+                <!-- ADVISOR NAME -->
+
+                <div class="form-group">
+
+                    <label for="advisorName">
+                        Advisor Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="advisorName"
+                        name="advisorName"
+                        placeholder="Enter advisor name"
+                        required>
+
+                </div>
+
+
+                <!-- ADVISOR ID -->
+
+                <div class="form-group">
+
+                    <label for="advisorId">
+                        Advisor ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="advisorId"
+                        name="advisorId"
+                        placeholder="Example: RAJESH001"
+                        required>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter email address"
+                        required>
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter phone number"
+                        maxlength="10"
+                        pattern="[0-9]{10}"
+                        required>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm your password"
+                        required>
+
+                </div>
+
+
+                <!-- PASSWORD ERROR -->
+
+                <p
+                    id="passwordError"
+                    class="form-error">
+                </p>
+
+
+                <!-- CREATE ACCOUNT -->
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    Create Advisor Account
+
+                </button>
+
+            </form>
+
+
+            <!-- CREATE CLASS -->
+
+            <div class="create-class-link">
+
+                <p>
+                    Already created your advisor account?
+                </p>
+
+                <a
+                    href="createclass2.html"
+                    class="create-class-btn">
+
+                    Create Class →
+
+                </a>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <p class="footer-text">
+
+                Smart Leave Portal
+
+            </p>
+
+            <!-- BACK BUTTON -->
+
+            <a href="firstlogin.html" class="back-button">
+                ← Back to Login
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- PASSWORD VALIDATION AND REGISTRATION -->
+
+    <script>
+
+        const form =
+            document.querySelector("form");
+
+        const password =
+            document.getElementById("password");
+
+        const confirmPassword =
+            document.getElementById("confirmPassword");
+
+        const passwordError =
+            document.getElementById("passwordError");
+
+
+        async function registerAdvisor(event) {
+
+            event.preventDefault();
+
+            if (
+                password.value !==
+                confirmPassword.value
+            ) {
+
+                passwordError.textContent =
+                    "Passwords do not match.";
+
+                confirmPassword.focus();
+
+                return false;
+
+            }
+
+            passwordError.textContent = "";
+
+            try {
+
+                const formData = new FormData(form);
+
+                const response = await fetch(
+    "http://127.0.0.1:5000/register-advisor",
+    {
+        method: "POST",
+        body: formData
+    }
+);
+
+                const data = await response.json();
+
+                if (data.success) {
+
+    // Save advisor information for the next pages
+    localStorage.setItem(
+        "advisorDbId",
+        data.advisor_db_id
+    );
+
+    localStorage.setItem(
+        "advisorId",
+        data.advisor_id
+    );
+
+
+    alert("Your account has been created");
+
+
+    window.location.href =
+        "createclass2.html";
+
+} else {
+
+                    passwordError.textContent =
+                        data.message || "Registration failed";
+
+                }
+
+            } catch (error) {
+
+                passwordError.textContent =
+                    "Error: Unable to connect to server";
+
+                console.log(error);
+
+            }
+
+            return false;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

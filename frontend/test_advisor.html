@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Advisor</title>
+</head>
+
+<body>
+
+<h2>Test Advisor Registration</h2>
+
+<button onclick="createAdvisor()">Create Advisor</button>
+
+<script>
+
+async function createAdvisor() {
+
+    const advisor = {
+        advisor_name: "Test Advisor",
+        advisor_id: "ADV001",
+        email: "advisor@gmail.com",
+        phone: "9876543210",
+        password: "12345"
+    };
+
+    try {
+
+        const response = await fetch("http://127.0.0.1:5000/setup-advisor", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(advisor)
+        });
+
+        const result = await response.json();
+
+        console.log(result);
+
+        alert(JSON.stringify(result));
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Error: " + error);
+    }
+
+}
+
+</script>
+
+</body>
+</html>

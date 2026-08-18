@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Advisor | Smart Leave Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <main class="page">
+
+        <div class="login-card">
+
+            <!-- HEADER -->
+
+            <div class="logo-circle">
+                🎓
+            </div>
+
+            <h1>
+                Smart Leave Portal
+            </h1>
+
+            <p class="main-subtitle">
+                Advisor Setup & Login
+            </p>
+
+
+            <!-- CREATE STAFF ACCOUNT -->
+
+            <div class="setup-box">
+
+                <div class="box-icon">
+                    👤
+                </div>
+
+                <h2>
+                    Create a Staff Account
+                </h2>
+
+                <p>
+                    Register as a new staff member and
+                    manage leave requests easily.
+                </p>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    onclick="window.location.href='createclass.html'">
+
+                    Create Staff Account
+
+                </button>
+
+            </div>
+
+
+            <!-- DIVIDER -->
+
+            <div class="divider">
+
+                <span>Already have an account?</span>
+
+            </div>
+
+
+            <!-- LOGIN -->
+
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="window.location.href='login.html'">
+
+                Login
+
+            </button>
+
+            <button
+                type="button"
+                class="guidelines-btn"
+                onclick="showGuidelines()">
+
+                Guidelines
+
+            </button>
+
+            <div id="guidelinesModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Application Guidelines</h3>
+                        <button type="button" class="close-btn" onclick="closeGuidelines()">×</button>
+                    </div>
+
+                    <div class="modal-body">
+                        <h4>How to use the Smart Leave System</h4>
+                        <ol>
+                            <li><strong>Open the app:</strong> Start from the first login page and choose Login to continue.</li>
+                            <li><strong>Login as advisor:</strong> Enter your staff ID and password to access the advisor dashboard.</li>
+                            <li><strong>Create staff account:</strong> If you do not already have an account, click Create Staff Account and register your details.</li>
+                            <li><strong>Manage classes:</strong> After login, create or view class records assigned to your advisor account.</li>
+                            <li><strong>Review leave requests:</strong> View the submitted leave applications, check student details, and update their status.</li>
+                            <li><strong>Approve or reject:</strong> Use the action buttons on each leave request to accept, reject, or keep it pending.</li>
+                        </ol>
+
+                        <h4>How to create records</h4>
+                        <ol>
+                            <li><strong>Create Staff Account:</strong> Fill in the required fields such as advisor name, ID, email, phone, and password.</li>
+                            <li><strong>Create Class:</strong> Add the class name, academic year, department, year, section, and connect it to the advisor.</li>
+                            <li><strong>Add Students:</strong> Upload or enter student records with name, roll number, register number, email, class, and password.</li>
+                            <li><strong>Submit Leave:</strong> Students can log in, apply for leave, select dates, leave type, and reason, and upload supporting documents if needed.</li>
+                            <li><strong>Monitor results:</strong> The advisor dashboard shows student leave records and keeps updates for each request.</li>
+                        </ol>
+
+                        <p class="note">
+                            Tip: Always use valid IDs and passwords. Make sure the class is created before adding students and leave requests.
+                        </p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="primary-btn modal-close-btn" onclick="closeGuidelines()">Close</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <p class="footer-text">
+
+                Manage your class leave requests
+                easily and securely.
+
+            </p>
+
+        </div>
+
+    </main>
+
+    <script>
+        function showGuidelines() {
+            const modal = document.getElementById('guidelinesModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+            }
+        }
+
+        function closeGuidelines() {
+            const modal = document.getElementById('guidelinesModal');
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeGuidelines();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+[
+    {
+        "staffId": "ADV001",
+        "password": "1234",
+        "name": "Dr. Rajesh Kumar",
+        "email": "advisor@gmail.com",
+        "phone": "9876500000",
+        "classId": "AIDS2A"
+    },
+    {
+        "staffId": "adv1",
+        "password": "pw",
+        "className": "CS101"
+    }
+]

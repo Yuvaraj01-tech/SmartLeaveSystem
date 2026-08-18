@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="center-page">
+
+    <div class="container">
+
+        <h1>Student Login</h1>
+
+        <form onsubmit="studentLogin(event)">
+
+            <input type="text" id="regNo" placeholder="Register Number" required>
+
+            <input type="password" id="password" placeholder="Password" required>
+
+            <p id="error" style="color:red; margin-bottom:15px;"></p>
+
+            <button type="submit" class="btn">Login</button>
+
+        </form>
+
+        <br>
+
+        <a href="login.html">
+            <button class="btn">Back</button>
+        </a>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

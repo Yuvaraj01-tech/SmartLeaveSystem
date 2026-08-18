@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Leave</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Apply Leave</h1>
+
+    <form id="leaveForm" enctype="multipart/form-data" onsubmit="return submitLeave(event)">
+
+        <input type="text" id="studentName" placeholder="Student Name" required>
+
+        <input type="text" id="registerNumber" placeholder="Register Number" required>
+
+        <input type="date" id="fromDate" required>
+
+        <input type="date" id="toDate" required>
+
+        <select id="leaveType" required>
+            <option value="">Select Leave Type</option>
+            <option>Medical Leave</option>
+            <option>Personal Leave</option>
+            <option>On Duty</option>
+        </select>
+
+        <textarea id="reason" placeholder="Reason for Leave" rows="5" required></textarea>
+
+        <input type="file" id="document">
+
+        <button type="submit" class="btn">Submit Leave</button>
+
+    </form>
+
+    <br>
+
+    <button class="btn" onclick="window.location.href='student_dashboard.html'">
+        Back
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Class Dashboard | Smart Leave Portal</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+
+            background: #f4f7fb;
+
+            min-height: 100vh;
+
+            padding: 30px;
+
+        }
+
+
+        .container {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+        }
+
+
+        /* HEADER */
+
+        .header {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .header h1 {
+
+            color: #2563eb;
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .header p {
+
+            color: #666;
+
+            font-size: 15px;
+
+        }
+
+
+        .class-info {
+
+            margin-top: 20px;
+
+            padding: 18px;
+
+            background: #eef4ff;
+
+            border-left:
+                5px solid #2563eb;
+
+            border-radius: 8px;
+
+            color: #1e40af;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* STAT CARDS */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .stat-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
+
+            text-align: center;
+
+        }
+
+
+        .stat-card .icon {
+
+            font-size: 35px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .stat-card h2 {
+
+            font-size: 30px;
+
+            color: #2563eb;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .stat-card p {
+
+            color: #666;
+
+            font-size: 14px;
+
+        }
+
+
+        /* MAIN CARD */
+
+        .card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .card-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .card-header h2 {
+
+            color: #222;
+
+        }
+
+
+        .add-student-btn {
+
+            background: #2563eb;
+
+            color: white;
+
+            border: none;
+
+            padding: 11px 18px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+        }
+
+
+        .add-student-btn:hover {
+
+            background: #1d4ed8;
+
+        }
+
+
+        /* STUDENT TABLE */
+
+        .table-container {
+
+            overflow-x: auto;
+
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+        }
+
+
+        th {
+
+            background: #f1f5f9;
+
+            color: #444;
+
+            padding: 13px;
+
+            text-align: left;
+
+            font-size: 14px;
+
+        }
+
+
+        td {
+
+            padding: 13px;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            color: #555;
+
+            font-size: 14px;
+
+        }
+
+
+        tr:hover {
+
+            background: #f8fafc;
+
+        }
+
+
+        /* EMPTY MESSAGE */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 40px;
+
+            color: #777;
+
+        }
+
+
+        /* ACTIONS */
+
+        .actions {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-top: 20px;
+
+        }
+
+
+        .action-btn {
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+        }
+
+
+        .add-action {
+
+            background: #dbeafe;
+
+            color: #1d4ed8;
+
+        }
+
+
+        .leave-action {
+
+            background: #dcfce7;
+
+            color: #15803d;
+
+        }
+
+
+        .logout-action {
+
+            background: #fee2e2;
+
+            color: #dc2626;
+
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            .stats {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .actions {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            Smart Leave Portal
+        </h1>
+
+        <p>
+            Class Advisor Dashboard
+        </p>
+
+
+        <div class="class-info">
+
+            Class:
+            <span id="className">
+                Loading...
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+
+        <div class="stat-card">
+
+            <div class="icon">
+                👨‍🎓
+            </div>
+
+            <h2 id="studentCount">
+                0
+            </h2>
+
+            <p>
+                Total Students
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="icon">
+                📝
+            </div>
+
+            <h2 id="pendingCount">
+                0
+            </h2>
+
+            <p>
+                Pending Leave Requests
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="icon">
+                📋
+            </div>
+
+            <h2 id="totalLeaves">
+                0
+            </h2>
+
+            <p>
+                Total Leave Requests
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- STUDENTS -->
+
+    <div class="card">
+
+
+        <div class="card-header">
+
+            <h2>
+                Students
+            </h2>
+
+
+            <button
+                class="add-student-btn"
+                onclick="addStudents()">
+
+                + Add Students
+
+            </button>
+
+        </div>
+
+
+        <div
+            class="table-container">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            #
+                        </th>
+
+                        <th>
+                            Name
+                        </th>
+
+                        <th>
+                            Roll Number
+                        </th>
+
+                        <th>
+                            Register Number
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Phone
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody
+                    id="studentTable">
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ACTIONS -->
+
+    <div class="card">
+
+
+        <h2>
+            Quick Actions
+        </h2>
+
+
+        <div class="actions">
+
+
+            <button
+                class="action-btn add-action"
+                onclick="addStudents()">
+
+                👨‍🎓
+                Add Students
+
+            </button>
+
+
+            <button
+                class="action-btn leave-action"
+                onclick="viewLeaves()">
+
+                📋
+                View Leave Requests
+
+            </button>
+
+
+            <button
+                class="action-btn logout-action"
+                onclick="logout()">
+
+                🚪
+                Logout
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+    /*
+    ==========================================
+    GET CLASS INFORMATION
+    ==========================================
+    */
+
+
+    const classId =
+        localStorage.getItem("classId");
+
+
+    const className =
+        localStorage.getItem("className");
+
+
+    if (className) {
+
+        document.getElementById(
+            "className"
+        ).textContent =
+            className;
+
+    }
+
+    else {
+
+        document.getElementById(
+            "className"
+        ).textContent =
+            "Class Not Found";
+
+    }
+
+
+
+    /*
+    ==========================================
+    LOAD STUDENTS
+    ==========================================
+    */
+
+
+    async function loadStudents() {
+
+
+        if (!classId) {
+
+            console.log(
+                "Class ID not found"
+            );
+
+            return;
+
+        }
+
+
+        try {
+
+
+            const response =
+                await fetch(
+                    `http://127.0.0.1:5000/class-students/${classId}`
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (
+                response.ok &&
+                data.success
+            ) {
+
+                displayStudents(
+                    data.students
+                );
+
+            }
+
+            else {
+
+                console.log(
+                    data.message
+                );
+
+            }
+
+        }
+
+
+        catch (error) {
+
+            console.error(
+                "Error loading students:",
+                error
+            );
+
+        }
+
+    }
+
+
+
+    /*
+    ==========================================
+    DISPLAY STUDENTS
+    ==========================================
+    */
+
+
+    function displayStudents(
+        students
+    ) {
+
+
+        const table =
+            document.getElementById(
+                "studentTable"
+            );
+
+
+        table.innerHTML = "";
+
+
+        document.getElementById(
+            "studentCount"
+        ).textContent =
+            students.length;
+
+
+        if (
+            students.length === 0
+        ) {
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="empty">
+
+                        No students found.
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        students.forEach(
+            (student, index) => {
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${index + 1}
+                    </td>
+
+                    <td>
+                        ${student.name}
+                    </td>
+
+                    <td>
+                        ${student.roll_number}
+                    </td>
+
+                    <td>
+                        ${student.register_number}
+                    </td>
+
+                    <td>
+                        ${student.email || "-"}
+                    </td>
+
+                    <td>
+                        ${student.phone || "-"}
+                    </td>
+
+                `;
+
+
+                table.appendChild(row);
+
+            }
+        );
+
+    }
+
+
+
+    /*
+    ==========================================
+    ADD STUDENTS
+    ==========================================
+    */
+
+
+    function addStudents() {
+
+        window.location.href =
+            "studentupload.html";
+
+    }
+
+
+
+    /*
+    ==========================================
+    VIEW LEAVES
+    ==========================================
+    */
+
+
+    function viewLeaves() {
+
+        alert(
+            "Leave request dashboard will be added next."
+        );
+
+    }
+
+
+
+    /*
+    ==========================================
+    LOGOUT
+    ==========================================
+    */
+
+
+    function logout() {
+
+        localStorage.clear();
+
+        window.location.href =
+            "firstlogin.html";
+
+    }
+
+
+
+    /*
+    ==========================================
+    LOAD DASHBOARD
+    ==========================================
+    */
+
+
+    loadStudents();
+
+
+</script>
+
+
+</body>
+
+</html>

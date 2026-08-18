@@ -1,0 +1,108 @@
+[
+    {
+        "registerNumber": "10",
+        "password": "1234",
+        "name": "Akilan M",
+        "rollNumber": "R010",
+        "email": "student10@gmail.com",
+        "phone": "9876543210",
+        "classId": "AIDS2A"
+    },
+    {
+        "registerNumber": "11",
+        "password": "1234",
+        "name": "Arun Kumar",
+        "rollNumber": "R011",
+        "email": "student11@gmail.com",
+        "phone": "9876543211",
+        "classId": "AIDS2A"
+    },
+    {
+        "registerNumber": "12",
+        "password": "1234",
+        "name": "Bharath",
+        "rollNumber": "R012",
+        "email": "student12@gmail.com",
+        "phone": "9876543212",
+        "classId": "AIDS2A"
+    },
+    {
+        "registerNumber": "13",
+        "password": "1234",
+        "name": "Dhanush",
+        "rollNumber": "R013",
+        "email": "student13@gmail.com",
+        "phone": "9876543213",
+        "classId": "AIDS2A"
+    },
+    {
+        "registerNumber": "14",
+        "password": "1234",
+        "name": "Ezhil",
+        "rollNumber": "R014",
+        "email": "student14@gmail.com",
+        "phone": "9876543214",
+        "classId": "AIDS2A"
+    },
+    {
+        "registerNumber": "15",
+        "password": "1234",
+        "name": "Gokul",
+        "rollNumber": "R015",
+        "email": "student15@gmail.com",
+        "phone": "9876543215",
+        "classId": "AIDS2A"
+    },
+    {
+        "registerNumber": "16",
+        "password": "1234",
+        "name": "Hari",
+        "rollNumber": "R016",
+        "email": "student16@gmail.com",
+        "phone": "9876543216",
+        "classId": "AIDS2A"
+    },
+    {
+        "registerNumber": "17",
+        "password": "1234",
+        "name": "Jeeva",
+        "rollNumber": "R017",
+        "email": "student17@gmail.com",
+        "phone": "9876543217",
+        "classId": "AIDS2A"
+    },
+    {
+        "registerNumber": "18",
+        "password": "1234",
+        "name": "Karthik",
+        "rollNumber": "R018",
+        "email": "student18@gmail.com",
+        "phone": "9876543218",
+        "classId": "AIDS2A"
+    },
+    {
+        "registerNumber": "19",
+        "password": "1234",
+        "name": "Lokesh",
+        "rollNumber": "R019",
+        "email": "student19@gmail.com",
+        "phone": "9876543219",
+        "classId": "AIDS2A"
+    },
+    {
+        "name": "Alice",
+        "registerNumber": "R001",
+        "rollNumber": "10",
+        "email": "a@example.com",
+        "extra": "x",
+        "password": "R001",
+        "className": "CS101"
+    },
+    {
+        "name": "Bob",
+        "registerNumber": "R002",
+        "dept": "CSE",
+        "password": "R002",
+        "className": "CS101"
+    }
+]

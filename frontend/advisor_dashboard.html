@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advisor Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="advisor-page">
+
+        <!-- HEADER -->
+
+        <header class="advisor-header">
+
+    <div>
+
+        <p class="dashboard-label">
+            SMART LEAVE PORTAL
+        </p>
+
+        <h1>
+            Class Advisor Dashboard
+        </h1>
+
+        <p class="dashboard-subtitle">
+            Welcome, <span id="advisorName">Advisor</span>
+        </p>
+
+        <p class="dashboard-class">
+            Class:
+            <strong id="advisorClass">
+                Loading...
+            </strong>
+        </p>
+
+    </div>
+
+            <button
+                class="logout-btn"
+                onclick="logoutAdvisor()">
+
+                Logout
+
+            </button>
+
+        </header>
+
+
+        <!-- TODAY SUMMARY -->
+
+        <section class="summary-section">
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    📋
+                </div>
+
+                <div>
+
+                    <p>Today's Leave Requests</p>
+
+                    <h2 id="todayCount">0</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STUDENTS -->
+
+<section class="students-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>Students</h2>
+
+            <p>
+                Students belonging to your class
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div id="studentList" class="student-list">
+
+        <div class="loading-box">
+            Loading students...
+        </div>
+
+    </div>
+
+</section>
+        <!-- REQUESTS -->
+
+        <section class="requests-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Leave Requests</h2>
+
+                    <p>
+                        Select a request to view complete student details
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="advisorRequests" class="requests-grid">
+
+                <div class="loading-box">
+                    Loading leave requests...
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- STUDENT DETAILS MODAL -->
+
+    <div
+        id="studentModal"
+        class="modal-overlay"
+        onclick="closeModal(event)">
+
+        <div
+            class="student-modal"
+            onclick="event.stopPropagation()">
+
+            <button
+                class="close-modal"
+                onclick="closeStudentDetails()">
+
+                ×
+
+            </button>
+
+
+            <div id="studentDetails">
+
+                Loading student details...
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+<script>
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        loadAdvisorDashboard
+    );
+
+</script>
+
+</body>
+
+</html>

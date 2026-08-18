@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Students - Smart Leave Portal</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #2563eb;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .class-name {
+            margin-top: 15px;
+            padding: 15px;
+            background: #eef4ff;
+            border-left: 5px solid #2563eb;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #1e40af;
+        }
+
+        /* MAIN CARD */
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* UPLOAD SECTION */
+
+        .upload-box {
+            border: 2px dashed #2563eb;
+            background: #f8fbff;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .upload-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .upload-box h3 {
+            margin-bottom: 8px;
+        }
+
+        .upload-box p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .file-input {
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: white;
+        }
+
+        .file-info {
+            font-size: 14px;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        /* DIVIDER */
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0;
+            color: #777;
+            font-weight: bold;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #ddd;
+        }
+
+        /* MANUAL SECTION */
+
+        .manual-section {
+            margin-top: 20px;
+        }
+
+        .manual-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .manual-header h3 {
+            font-size: 21px;
+        }
+
+        .add-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* STUDENT ROW */
+
+        .student-row {
+            display: grid;
+            grid-template-columns:
+                1.2fr
+                1fr
+                1fr
+                1.5fr
+                1.2fr
+                45px;
+
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .student-row input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .student-row input:focus {
+            border-color: #2563eb;
+        }
+
+        .remove-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .remove-btn:hover {
+            background: #fecaca;
+        }
+
+        /* HEADINGS */
+
+        .table-heading {
+            display: grid;
+            grid-template-columns:
+                1.2fr
+                1fr
+                1fr
+                1.5fr
+                1.2fr
+                45px;
+
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* STUDENT COUNT */
+
+        .student-count {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* BUTTONS */
+
+        .bottom-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .cancel-btn,
+        .continue-btn {
+            padding: 13px 25px;
+            border-radius: 7px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .cancel-btn {
+            background: #e5e7eb;
+            color: #333;
+        }
+
+        .continue-btn {
+            background: #16a34a;
+            color: white;
+        }
+
+        .continue-btn:hover {
+            background: #15803d;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .table-heading {
+                display: none;
+            }
+
+            .student-row {
+                grid-template-columns: 1fr;
+                background: #f8fafc;
+                padding: 15px;
+                border-radius: 8px;
+            }
+
+            .remove-btn {
+                padding: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>Smart Leave Portal</h1>
+
+        <p>
+            Class Student Management
+        </p>
+
+        <div class="class-name">
+
+            Class:
+            <span id="className">
+                Loading...
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- STUDENT MANAGEMENT -->
+
+    <div class="card">
+
+        <h2>Students</h2>
+
+        <p class="description">
+
+            Add students to your class using an Excel/CSV file,
+            enter their details manually, or use both methods.
+
+            You can choose whichever method is convenient.
+
+        </p>
+
+
+        <!-- FILE UPLOAD -->
+
+        <div class="upload-box">
+
+            <div class="upload-icon">
+                📂
+            </div>
+
+            <h3>
+                Upload Student Details
+            </h3>
+
+            <p>
+                Upload an Excel or CSV file containing student information.
+            </p>
+
+            <div class="file-input">
+
+                <input
+                    type="file"
+                    id="studentFile"
+                    accept=".xlsx,.xls,.csv"
+                    onchange="handleFileSelection()"
+                >
+
+            </div>
+
+            <div
+                id="fileInfo"
+                class="file-info">
+
+                No file selected
+
+            </div>
+
+        </div>
+
+
+        <!-- DIVIDER -->
+
+        <div class="divider">
+
+            OR
+
+        </div>
+
+
+        <!-- MANUAL ENTRY -->
+
+        <div class="manual-section">
+
+            <div class="manual-header">
+
+                <h3>
+                    Add Students Manually
+                </h3>
+
+                <button
+                    class="add-btn"
+                    type="button"
+                    onclick="addStudentRow()">
+
+                    + Add Student
+
+                </button>
+
+            </div>
+
+
+            <!-- COLUMN HEADINGS -->
+
+            <div class="table-heading">
+
+                <span>Name</span>
+
+                <span>Roll Number</span>
+
+                <span>Register Number</span>
+
+                <span>Email</span>
+
+                <span>Phone</span>
+
+                <span></span>
+
+            </div>
+
+
+            <!-- STUDENTS -->
+
+            <div id="studentRows">
+
+                <!-- Student rows will appear here -->
+
+            </div>
+
+
+            <div class="student-count">
+
+                Number of Students:
+                <span id="studentCount">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div class="bottom-buttons">
+
+            <button
+                class="cancel-btn"
+                type="button"
+                onclick="goBack()">
+
+                Cancel
+
+            </button>
+
+
+            <button
+                class="continue-btn"
+                type="button"
+                onclick="saveStudents()">
+
+                Save Students & Continue →
+
+            </button>
+
+        </div>
+
+        <!-- BACK BUTTON -->
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="createclass2.html" style="color: #2563eb; text-decoration: none; font-size: 14px; font-weight: bold;">
+                ← Back to Advisor Registration
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /*
+    ==========================================
+    GET CLASS NAME
+    ==========================================
+    */
+
+    const className =
+        localStorage.getItem("className");
+
+
+    if (className) {
+
+        document.getElementById("className")
+            .textContent = className;
+
+    } else {
+
+        document.getElementById("className")
+            .textContent = "Class Not Found";
+
+    }
+
+
+    /*
+    ==========================================
+    FILE SELECTION
+    ==========================================
+    */
+
+    function handleFileSelection() {
+
+        const fileInput =
+            document.getElementById("studentFile");
+
+        const fileInfo =
+            document.getElementById("fileInfo");
+
+
+        if (fileInput.files.length === 0) {
+
+            fileInfo.textContent =
+                "No file selected";
+
+            return;
+
+        }
+
+
+        const file =
+            fileInput.files[0];
+
+
+        fileInfo.innerHTML = `
+
+            <strong>
+                Selected File:
+            </strong>
+
+            ${file.name}
+
+            <br>
+
+            File Size:
+            ${(file.size / 1024).toFixed(2)}
+            KB
+
+        `;
+
+    }
+
+
+    /*
+    ==========================================
+    ADD STUDENT ROW
+    ==========================================
+    */
+
+    function addStudentRow() {
+
+        const container =
+            document.getElementById("studentRows");
+
+
+        const row =
+            document.createElement("div");
+
+
+        row.className =
+            "student-row";
+
+
+        row.innerHTML = `
+
+            <input
+                type="text"
+                placeholder="Student name"
+                class="student-name"
+            >
+
+            <input
+                type="text"
+                placeholder="Roll number"
+                class="student-roll"
+            >
+
+            <input
+                type="text"
+                placeholder="Register number"
+                class="student-register"
+            >
+
+            <input
+                type="email"
+                placeholder="Email"
+                class="student-email"
+            >
+
+            <input
+                type="text"
+                placeholder="Phone number"
+                class="student-phone"
+            >
+
+            <button
+                type="button"
+                class="remove-btn"
+                onclick="removeStudentRow(this)">
+
+                ×
+
+            </button>
+
+        `;
+
+
+        container.appendChild(row);
+
+
+        updateStudentCount();
+
+    }
+
+
+    /*
+    ==========================================
+    REMOVE STUDENT
+    ==========================================
+    */
+
+    function removeStudentRow(button) {
+
+        button.parentElement.remove();
+
+        updateStudentCount();
+
+    }
+
+
+    /*
+    ==========================================
+    COUNT STUDENTS
+    ==========================================
+    */
+
+    function updateStudentCount() {
+
+        const rows =
+            document.querySelectorAll(
+                ".student-row"
+            );
+
+
+        document.getElementById("studentCount")
+            .textContent = rows.length;
+
+    }
+
+
+    /*
+    ==========================================
+    SAVE STUDENTS
+    ==========================================
+    */
+
+    async function saveStudents() {
+
+    const fileInput =
+        document.getElementById("studentFile");
+
+    const rows =
+        document.querySelectorAll(".student-row");
+
+    const classId =
+        localStorage.getItem("classId");
+
+
+    // Check class
+
+    if (!classId) {
+
+        alert(
+            "Class information not found. Please create the class again."
+        );
+
+        return;
+
+    }
+
+
+    const hasFile =
+        fileInput.files.length > 0;
+
+    const hasManualStudents =
+        rows.length > 0;
+
+
+    // Nothing selected
+
+    if (!hasFile && !hasManualStudents) {
+
+        alert(
+            "Please upload a CSV/Excel file or add students manually."
+        );
+
+        return;
+
+    }
+
+
+    /*
+    ==========================================
+    COLLECT MANUAL STUDENTS
+    ==========================================
+    */
+
+    const students = [];
+
+
+    rows.forEach(row => {
+
+        const student = {
+
+            name:
+                row.querySelector(
+                    ".student-name"
+                ).value.trim(),
+
+            rollNumber:
+                row.querySelector(
+                    ".student-roll"
+                ).value.trim(),
+
+            registerNumber:
+                row.querySelector(
+                    ".student-register"
+                ).value.trim(),
+
+            email:
+                row.querySelector(
+                    ".student-email"
+                ).value.trim(),
+
+            phone:
+                row.querySelector(
+                    ".student-phone"
+                ).value.trim()
+
+        };
+
+
+        // Only add row if at least one field is entered
+
+        if (
+            student.name ||
+            student.rollNumber ||
+            student.registerNumber ||
+            student.email ||
+            student.phone
+        ) {
+
+            students.push(student);
+
+        }
+
+    });
+
+
+    /*
+    ==========================================
+    CHECK MANUAL DATA
+    ==========================================
+    */
+
+    for (let student of students) {
+
+        if (
+            !student.name ||
+            !student.rollNumber ||
+            !student.registerNumber ||
+            !student.email ||
+            !student.phone
+        ) {
+
+            alert(
+                "Please complete all manual student details."
+            );
+
+            return;
+
+        }
+
+    }
+
+
+    /*
+    ==========================================
+    SEND DATA TO FLASK
+    ==========================================
+    */
+
+    try {
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "class_id",
+            classId
+        );
+
+
+        // Add manually entered students
+
+        formData.append(
+            "manual_students",
+            JSON.stringify(students)
+        );
+
+
+        // Add CSV/Excel file
+
+        if (hasFile) {
+
+            formData.append(
+                "student_file",
+                fileInput.files[0]
+            );
+
+        }
+
+
+        const response =
+            await fetch(
+                "http://127.0.0.1:5000/upload-students",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        /*
+        ==========================================
+        SUCCESS
+        ==========================================
+        */
+
+        if (
+            response.ok &&
+            data.success
+        ) {
+
+            alert(
+                data.message ||
+                "Students added successfully!"
+            );
+
+
+            window.location.href =
+                "class_dashboard.html";
+
+        }
+
+        else {
+
+            alert(
+                "Error: " +
+                (
+                    data.message ||
+                    "Student upload failed"
+                )
+            );
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Upload error:",
+            error
+        );
+
+
+        alert(
+            "Unable to connect to Flask server."
+        );
+
+    }
+
+}
+
+
+    /*
+    ==========================================
+    BACK
+    ==========================================
+    */
+
+    function goBack() {
+
+        window.location.href =
+            "createclass.html";
+
+    }
+
+
+    /*
+    ==========================================
+    INITIAL ROW
+    ==========================================
+    */
+
+    // Start with one manual student row.
+
+    addStudentRow();
+
+</script>
+
+</body>
+
+</html>
